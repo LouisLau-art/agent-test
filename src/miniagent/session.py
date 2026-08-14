@@ -76,7 +76,8 @@ class SessionManager:
         ids = set(self._sessions.keys())
         if os.path.isdir(self.sessions_dir):
             for f in os.listdir(self.sessions_dir):
-                if f.endswith(".jsonl"):
+                # 只认会话文件，排除 trace 日志（<id>.trace.jsonl）
+                if f.endswith(".jsonl") and not f.endswith(".trace.jsonl"):
                     ids.add(f[: -len(".jsonl")])
         sessions = []
         for sid in sorted(ids):

@@ -228,3 +228,13 @@ echo "帮我算 123*456 并把 写周报 记入待办" | uv run python -m miniag
   已添加待办 #1：写周报
 123*456 的结果是 56088。另外，我已把"写周报"记入你的待办列表。
 ```
+
+## 演示录屏
+
+`recordings/` 目录包含完整操作录屏（终端演示：测试 → 工具调用 → 跨轮追问 → 双会话隔离 → trace 日志）：
+
+| 文件 | 格式 | 说明 |
+| --- | --- | --- |
+| `recordings/demo.mp4` | MP4 (H.264) | 通用视频，任何设备可直接播放 |
+| `recordings/demo.webm` | WebM | 浏览器直接播放 |
+| `recordings/demo.cast` | asciicast v3 | 原始录制，`asciinema play recordings/demo.cast` 回放 |

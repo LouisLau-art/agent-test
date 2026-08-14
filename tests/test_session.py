@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 from miniagent.builtin_tools import set_current_session, todo
 from miniagent.session import SessionManager
 
@@ -95,3 +97,22 @@ def test_list_and_remove(tmp_path):
     assert manager.remove(a.id) is True
     assert manager.get(a.id) is None
     assert manager.remove("nonexistent") is False
+
+
+def test_list_excludes_trace_files(tmp_path):
+    """trace 日志文件（<id>.trace.jsonl）不应被当成会话列出。"""
+    config = make_config(tmp_path)
+    llm = MockLLM()
+    manager = SessionManager(config, llm)
+    s = manager.create()
+
+    # 模拟 trace 日志文件与一个真实会话文件共存
+    with open(os.path.join(manager.sessions_dir, f"{s.id}.trace.jsonl"), "w", encoding="utf-8") as f:
+        f.write("{}\n")
+    with open(os.path.join(manager.sessions_dir, "deadbeef.jsonl"), "w", encoding="utf-8") as f:
+        f.write('{"type": "meta", "meta": {"created_at": "2026-01-01T00:00:00+00:00"}}\n')
+
+    ids = {x.id for x in manager.list()}
+    assert s.id in ids
+    assert "deadbeef" in ids
+    assert f"{s.id}.trace" not in ids
